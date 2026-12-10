@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product or service item across the nine Eagle Eye CCTV Network categories.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product or service display name",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "description": "Category slug matching one of the 9 website categories",
+          "enum": [
+            "cctv-camera-models",
+            "4g-camera-models",
+            "wifi-camera-models",
+            "dvr-nvr-systems",
+            "cctv-installation-services",
+            "cctv-accessories",
+            "phone-accessories",
+            "mobile-phones",
+            "gem-tools"
+          ]
+        },
+        "sku": {
+          "type": "string",
+          "description": "Catalog SKU code",
+          "minLength": 2,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "priceLkr": {
+          "type": "number",
+          "description": "Retail price in Sri Lankan Rupees (LKR)"
+        },
+        "availability": {
+          "type": "string",
+          "description": "Current stock or booking availability",
+          "enum": ["In Stock", "Low Stock", "Pre-Order", "Out of Stock", "Available for Booking"]
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "Concise product summary shown on cards",
+          "minLength": 4,
+          "maxLength": 280
+        },
+        "fullDescription": {
+          "type": "string",
+          "description": "Detailed specifications and overview for the product detail view",
+          "minLength": 4,
+          "maxLength": 2000
+        },
+        "specs": {
+          "type": "array",
+          "description": "Up to 8 technical specification bullet strings"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Local asset path or HTTPS image URL",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "warranty": {
+          "type": "string",
+          "description": "Warranty period label",
+          "maxLength": 80
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether item is highlighted on the homepage"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether item is visible in the public storefront"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of admin who last updated the product",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "sku",
+        "priceLkr",
+        "availability",
+        "shortDescription",
+        "fullDescription",
+        "specs",
+        "imageUrl",
+        "warranty",
+        "featured",
+        "isPublished",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer sales or installation enquiry submitted via the website.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer full name",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer telephone or WhatsApp number",
+          "minLength": 7,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address",
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "description": "Optional product or service subject",
+          "maxLength": 180
+        },
+        "message": {
+          "type": "string",
+          "description": "Enquiry message body",
+          "minLength": 4,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Enquiry handling status",
+          "enum": ["new", "contacted", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of submission"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of status update"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products managed by verified admins."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer enquiries writable by visitors and strictly readable/manageable by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin identities."
+    }
+  }
+}

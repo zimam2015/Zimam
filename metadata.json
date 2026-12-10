@@ -1,0 +1,6 @@
+{
+  "name": "Eagle Eye CCTV Network",
+  "description": "Authorized CCTV surveillance systems, 4G & Wi-Fi cameras, DVR/NVR solutions, professional installation, mobile phones, accessories, and gemological tools in Badulla, Sri Lanka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
