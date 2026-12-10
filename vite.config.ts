@@ -4,7 +4,11 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(() => {export default defineConfig({
+  base: './',
+  // மற்ற அமைப்புகள் அப்படியே இருக்கட்டும்
+})
+
   return {
     plugins: [
       react(),
